@@ -3,7 +3,7 @@
 %global group postgres
 
 Name: postgres_exporter
-Version: 0.19.1
+Version: 0.20.1
 Release: 1%{?dist}
 Summary: Prometheus exporter for PostgreSQL server metrics
 License: ASL 2.0
@@ -57,5 +57,7 @@ exit 0
 %config(noreplace) %{_sysconfdir}/prometheus/%{name}_queries.yaml
 
 %changelog
+* Thu Aug 06 2026 Ivan Garcia <igarcia@cloudox.org> - 0.20.1
+- [BUGFIX] stat_replication: fix "slot_name does not exist" by joining pg_replication_slots
 * Thu Apr 23 2026 Ivan Garcia <igarcia@cloudox.org> - 0.19.1
 - Initial packaging for the 0.19.1 branch
